@@ -1,20 +1,91 @@
 {
+	"Setup v2 Script":{
+		"prefix": "v2 Setup",
+		"body": [
+			"// ========================",
+			"// RSDK Project: ${3|Sonic Nexus,Custom v2 Project|}",
+			"// Script Name: $TM_FILENAME_BASE",
+			"// Script Author: ${4:Script Author}",
+			"// ========================",
+			"",
+			"// ========================",
+			"// Aliases",
+			"// ========================",
+			"",
+			"",
+			"// ========================",
+			"// Function Declarations",
+			"// ========================",
+			"",
+			"",
+			"// ========================",
+			"// Function Definitions",
+			"// ========================",
+			"",
+			"",
+			"// ========================",
+			"// Subs",
+			"// ========================",
+			"",
+			"sub ObjectMain",
+			"\t$0",
+			"end sub",
+			"",
+			"",
+			"sub ObjectPlayerInteraction",
+			"",
+			"end sub",
+			"",
+			"",
+			"sub ObjectDraw",
+			"",
+			"end sub",
+			"",
+			"",
+			"sub ObjectStartup",
+			"",
+			"end sub",
+			"",
+			"",
+			"// ========================",
+			"// RSDK Sub",
+			"// ========================",
+			"",
+			"sub RSDK",
+			"\tLoadSpriteSheet(\"NexusGlobals/Display.gif\")",
+			"\tSetEditorIcon(Icon0,SingleIcon,-15,-15,30,30,193,347)",
+			"end sub",
+			""
+		],
+		"description": "Add a basic template for a v2 script"
+	},
 	"Setup v3 Script":{
 		"prefix": "v3 Setup",
 		"body": [
-			"// RSDK Project ${3|Sonic CD,Custom v3 Project|}",
+			"// ========================",
+			"// RSDK Project: ${3|Sonic CD,Custom v3 Project|}",
 			"// Script Name: $TM_FILENAME_BASE",
 			"// Script Author: ${4:Script Author}",
+			"// ========================",
 			"",
+			"// ========================",
 			"// Aliases",
-			"",
-			"// States",
-			"",
-			"// Custom Aliases",
+			"// ========================",
 			"",
 			"",
-			"// Function declarations",
+			"// ========================",
+			"// Function Declarations",
+			"// ========================",
 			"",
+			"",
+			"// ========================",
+			"// Function Definitions",
+			"// ========================",
+			"",
+			"",
+			"// ========================",
+			"// Subs",
+			"// ========================",
 			"",
 			"sub ObjectMain",
 			"\t$0",
@@ -40,43 +111,60 @@
 			"// Editor Subs",
 			"// ========================",
 			"",
+			"sub RSDKEdit",
+			"\tif editor.returnVariable == true",
+			"\t\tswitch editor.variableID",
+			"\t\tcase EDIT_VAR_PROPVAL\t// property value",
+			"\t\t\tcheckResult = object.propertyValue",
+			"\t\t\tbreak",
+			"\t\tend switch",
+			"\telse",
+			"\t\tswitch editor.variableID",
+			"\t\tcase EDIT_VAR_PROPVAL\t// property value",
+			"\t\t\tobject.propertyValue = editor.variableValue",
+			"\t\t\tbreak",
+			"\t\tend switch",
+			"\tend if",
+			"end sub",
+			"",
+			"",
 			"sub RSDKDraw",
 			"\tDrawSprite(0)",
 			"end sub",
+			"",
 			"",
 			"sub RSDKLoad",
 			"\tLoadSpriteSheet(\"Global/Display.gif\")",
 			"\tSpriteFrame(-16, -16, 32, 32, 1, 143)\t\t// #0 - \"Script\" Icon",
 			"\t",
 			"\tSetVariableAlias(ALIAS_VAR_PROPVAL, \"unused\")",
-			"end sub"
+			"end sub",
+			""
 		],
-		"description": "Set basic format for a v3 script"
+		"description": "Add a basic template for a v3 script"
 	},
 
 	"Setup v4 Script":{
 		"prefix": "v4 Setup",
 		"body": [
-			"// ${3|Sonic 1,Sonic 2,Custom v4 Project|}",
+			"// ========================",
+			"// RSDK Project: ${3|Sonic 1,Sonic 2,Custom v4 Project|}",
 			"// Script Name: $TM_FILENAME_BASE",
 			"// Script Author: ${4:Script Author}",
+			"// ========================",
 			"",
 			"// ========================",
 			"// Aliases",
 			"// ========================",
 			"",
-			"// States",
 			"",
-			"// Custom Aliases",
+			"// ========================",
+			"// Static Values",
+			"// ========================",
 			"",
 			"",
 			"// ========================",
 			"// Function Declarations",
-			"// ========================",
-			"",
-			"",
-			"// ========================",
-			"// Static Values",
 			"// ========================",
 			"",
 			"",
@@ -113,60 +201,77 @@
 			"// Editor Events",
 			"// ========================",
 			"",
+			"event RSDKEdit",
+			"\tif editor.returnVariable == true",
+			"\t\tswitch editor.variableID",
+			"\t\tcase EDIT_VAR_PROPVAL\t// property value",
+			"\t\t\tcheckResult = object.propertyValue",
+			"\t\t\tbreak",
+			"\t\tend switch",
+			"\telse",
+			"\t\tswitch editor.variableID",
+			"\t\tcase EDIT_VAR_PROPVAL\t// property value",
+			"\t\t\tobject.propertyValue = editor.variableValue",
+			"\t\t\tbreak",
+			"\t\tend switch",
+			"\tend if",
+			"end event",
+			"",
+			"",
 			"event RSDKDraw",
 			"\tDrawSprite(0)",
 			"end event",
+			"",
 			"",
 			"event RSDKLoad",
 			"\tLoadSpriteSheet(\"Global/Display.gif\")",
 			"\tSpriteFrame(-16, -16, 32, 32, 1, 143)\t\t// #0 - \"Script\" Icon",
 			"\t",
 			"\tSetVariableAlias(ALIAS_VAR_PROPVAL, \"unused\")",
-			"end event"
+			"end event",
+			""
 		],
-		"description": "Set basic format for a v4 script"
+		"description": "Add a basic template for a v4 script"
 	},
 
-	"v3 Sub Events": {
-		"prefix": "(v3) sub Event",
+	"v3 Subs": {
+		"prefix": "(v3) Sub",
 		"body": [
 			"sub ${3|ObjectMain,ObjectDraw,ObjectPlayerInteraction,ObjectStartup|}",
 			"\t$0",
 			"end sub"
 		],
 		"description": [
-		"ObjectMain - Calls once every frame per object",
-		"\rif priority allows for it\n",
-		"ObjectDraw - Calls once every frame per object",
+		"ObjectMain - Called once every frame per object to update,",
+		"\rif priority allows for it.\n",
+		"ObjectDraw - Called once every frame per object to draw,",
 		"\rif priority allows for it. The order is based",
-		"\ron the value of Object.DrawOrder\n",
-		"ObjectPlayerInteraction - Calls once every frame per object",
+		"\ron the value of Object.DrawOrder.\n",
+		"ObjectPlayerInteraction - Called once every frame per object,",
 		"\rif priority allows for it",
-		"\rand Player.ObjectInteractions is enabled\n",
-		"ObjectStartup - Calls once per object type",
-		"\rwhen the stage loads.",
+		"\rand Player.ObjectInteractions is enabled.\n",
+		"ObjectStartup - Called once per object type on stage startup.",
 		"\rUsed for loading sheets, SpriteFrames",
-		"\rand change behaviour based on property"
+		"\rand settings values based on property values."
 		]
 	},
 
 	"v4 Events": {
-		"prefix": "(v4) Events",
+		"prefix": "(v4) Event",
 		"body": [
 			"event ${3|ObjectUpdate,ObjectDraw,ObjectStartup|}",
 			"\t$0",
 			"end event"
 		],
 		"description": [
-		"ObjectUpdate - Calls once every frame per object",
-		"\rif priority allows for it\n",
-		"ObjectDraw - Calls once every frame per object",
+		"ObjectUpdate - Called once every frame per object to update,",
+		"\rif priority allows for it.\n",
+		"ObjectDraw - Called once every frame per object to draw,",
 		"\rif priority allows for it. The order is based",
-		"\ron the value of Object.DrawOrder\n",
-		"ObjectStartup - Calls once per object type",
-		"\rwhen the stage loads.",
+		"\ron the value of object.drawOrder.\n",
+		"ObjectStartup - Called once per object type on stage startup.",
 		"\rUsed for loading sheets, SpriteFrames",
-		"\rand change behaviour based on property"
+		"\rand settings values based on property values."
 		]
 	},
 
@@ -197,7 +302,7 @@
 			"#alias 4097 : CALLBACK_SET1P",
 			"#alias 4098 : CALLBACK_SET2P\n"
 		],
-		"description": "Add alias in script of the most used engine states\n\rplus SET1P and 2P, which helps adding an AI player"
+		"description": "Add aliases for the most used engine states\n\rplus SET1P and 2P, which help for adding an AI player."
 	},
 
 	"Add v3 tileinfo aliases":{
@@ -214,7 +319,7 @@
 			"#alias 7 : TILEINFO_FLAGSB",
 			"#alias 8 : TILEINFO_ANGLEB\n"
 		],
-		"description": "Add alias in script for usage in TileInfo funcs\n\rFLAGSB and ANGLEB are read-only"
+		"description": "Add aliases for usage in TileInfo functions.\n\rFLAGSB and ANGLEB are read-only."
 	},
 
 	"Add v3 face flag aliases":{
@@ -227,6 +332,18 @@
 			"#alias 3 : FACE_COLOURED_2D\n"
 		],
 		"description": "Add alias in script for usage in FaceBuffer.Flag"
+	},
+
+	"Add v3 deformation layer aliases":{
+		"prefix": "(v3) SetLayerDeformation aliases",
+		"body": [
+			"// Deformation Layer Aliases",
+			"#alias 0 : DEFORM_FG",
+			"#alias 1 : DEFORM_FG_WATER",
+			"#alias 2 : DEFORM_BG",
+			"#alias 3 : DEFORM_BG_WATER\n"
+		],
+		"description": "Add alias in script for usage with SetLayerDeformation"
 	},
 
 	"Add v3 collision side aliases":{
@@ -280,6 +397,24 @@
 		"description": "Add alias in script for usage with Object.InkEffect"
 	},
 
+	"Add v3 engine state aliases":{
+		"prefix": "(v3) Engine state aliases",
+		"body": [
+			"// Engine State Aliases",
+			"#alias 0 : ENGINE_DEVMENU",
+			"#alias 1 : ENGINE_MAINGAME",
+			"#alias 2 : ENGINE_INITDEVMENU",
+			"#alias 3 : ENGINE_EXITGAME",
+			"#alias 4 : ENGINE_SCRIPTERROR",
+			"#alias 5 : ENGINE_ENTER_HIRESMODE",
+			"#alias 6 : ENGINE_EXIT_HIRESMODE",
+			"#alias 7 : ENGINE_PAUSE",
+			"#alias 8 : ENGINE_WAIT",
+			"#alias 9 : ENGINE_VIDEOWAIT\n"
+		],
+		"description": "Add alias in script for usage with engine.state"
+	},
+
 	"Add v3 misc aliases":{
 		"prefix": "(v3) Misc aliases",
 		"body": [
@@ -311,6 +446,29 @@
 		"description": "Add alias in script for camera styles"
 	},
 
+	"Add v3 Entity Collision Aliases":{
+		"prefix": "(v3) Entity Collision Aliases",
+		"body": [
+			"// Entity Collision Effects",
+			"#alias  0 : ECEFFECT_NONE",
+			"#alias  1 : ECEFFECT_RESETSTORAGE",
+			"#alias  2 : ECEFFECT_BOXCOL3"
+		],
+		"description": "Add alias in script for Entity Collision"
+	},
+
+	"Add v4 deformation layer aliases":{
+		"prefix": "(v4) SetLayerDeformation aliases",
+		"body": [
+			"// Deformation Layer Aliases",
+			"private alias 0 : DEFORM_FG",
+			"private alias 1 : DEFORM_FG_WATER",
+			"private alias 2 : DEFORM_BG",
+			"private alias 3 : DEFORM_BG_WATER\n"
+		],
+		"description": "Add alias in script for usage with SetLayerDeformation"
+	},
+
 	"Add v4 tile info aliases":{
 		"prefix": "(v4) Tileinfo aliases",
 		"body": [
@@ -327,7 +485,44 @@
 		],
 		"description": "Add alias in script for usage in TileInfo funcs\n\rFLAGSB and ANGLEB are read-only"
 	},
+
+	"setup editor.showGizmos":{
+		"prefix": "(Editor) setup editor.showGizmos ",
+		"body": [
+			"if editor.showGizmos == true",
+			"\teditor.drawingOverlay = true",
+			"\t",
+			"\t",
+			"\teditor.drawingOverlay = false",
+			"end if\n"
+		],
+		"description": "Sets up showGizmos for drawing lines arrows and other extra information"
+	},
 	
+	"Add TextInfo Aliases":{
+		"prefix": "TextInfo aliases",
+		"body": [
+			"// TextInfo aliases",
+			"private alias 0 : TEXTINFO_TEXTDATA",
+			"private alias 1 : TEXTINFO_TEXTSIZE",
+			"private alias 2 : TEXTINFO_ROWCOUNT\n"
+		],
+		"description": "Add alias in script for usage of TextInfo"
+	},
+
+	"Add v4 TileLayer Aliases":{
+		"prefix": "(v4) TileLayer aliases",
+		"body": [
+			"// TextInfo aliases",
+			"private alias 0 : TILELAYER_NOSCROLL",
+			"private alias 1 : TILELAYER_HSCROLL",
+			"private alias 2 : TILELAYER_VSCROLL",
+			"private alias 3 : TILELAYER_3DFLOOR",
+			"private alias 4 : TILELAYER_3DSKY\n"
+		],
+		"description": "Add alias in script for usage in TileLayer funcs"
+	},
+
 	"Add v4 face flag aliases":{
 		"prefix": "(v4) Face aliases",
 		"body": [
@@ -423,7 +618,7 @@
 			"private alias 7 : ENGINE_ENDGAME",
 			"private alias 8 : ENGINE_RESETGAME\n"
 		],
-		"description": "Add alias in script for usage with object.direction"
+		"description": "Add alias in script for usage with engine.state"
 	},
 
 	"Add v4 collision aliases":{
@@ -480,10 +675,10 @@
 	"v3 Platform Types":{
 		"prefix": "(v3) #Platform",
 		"body": [
-			"#platform: ${3|Standard,Mobile,Use_Standalone,Use_Origins,SW_Renderer,HW_Renderer,Use_Haptics,No_Haptics,Use_Decomp|}",
+			"#platform: ${3|Standard,Mobile,Use_Standalone,Use_Origins,SW_Rendering,HW_Rendering,Use_Haptics,No_Haptics,Use_Decomp,Use_Mod_Loader,Editor|}",
 			"\t$0",
 			"#endplatform\n"
-			],
+		],
 		"description": [
 			"Skip over lines of code if",
 			"\rtype does not match with what",
@@ -494,7 +689,7 @@
 	"v4 Platform Types":{
 		"prefix": "(v4) #Platform",
 		"body": [
-			"#platform: ${4|STANDARD,MOBILE,USE_STANDALONE,USE_ORIGINS,SW_RENDERING,HW_RENDERING,USE_F_FEEDBACK,NO_F_FEEDBACK,USE_NETWORKING,USE_DECOMP|}",
+			"#platform: ${4|STANDARD,MOBILE,USE_STANDALONE,USE_ORIGINS,SW_RENDERING,HW_RENDERING,USE_F_FEEDBACK,NO_F_FEEDBACK,USE_NETWORKING,USE_DECOMP,USE_MOD_LOADER,EDITOR|}",
 			"\t$0",
 			"#endplatform\n"
 		],
@@ -614,6 +809,18 @@
 			"\rslot trackID, with a loop point of loopPoint",
 			"\r(0 = no loop, 1 = loop from start, anything else is a sample to loop)"
 		]
+	},
+
+	"Type name":{
+		"prefix": "Type name",
+		"body": "TypeName[${3:objectName}]",
+		"description": "Use this to get the ID of an Object based on it’s name."
+	},
+
+	"Sfx name":{
+		"prefix": "Sfx name",
+		"body": "SfxName[${3:sfxName}]",
+		"description": "Use this to play a sound effect based on it’s name."
 	},
 
 	"Play music":{
@@ -899,15 +1106,26 @@
 		]
 	},
 
-	"Rotate Palette":{
-		"prefix": "Rotate Palette",
-		"body": "RotatePalette(${3:int palBankID}, ${4:int startIndex}, ${5:int endIndex}, ${6:int rotationDirection})\n",
+	"v3 Rotate Palette":{
+		"prefix": "(v3) Rotate Palette",
+		"body": "RotatePalette(${3:int startIndex}, ${4:int endIndex}, ${5:bool rotRight})\n",
 		"description": [
-			"Rotates all colours in the palette bank",
 			"starting from startIndex through to endIndex,",
 			"it will move left if rotationDirection is 0",
 			"otherwise it will move right",
 			"HW Renderer cannot use this function"
+		]
+	},
+
+
+	"v4 Rotate Palette":{
+		"prefix": "(v4) Rotate Palette",
+		"body": "RotatePalette(${3:int palBankID}, ${4:int startIndex}, ${5:int endIndex}, ${6:bool rotRight})\n",
+		"description": [
+			"Rotates all colours in the palette bank",
+			"starting from startIndex through to endIndex,",
+			"it will move left if rotationDirection is 0",
+			"otherwise it will move right"
 		]
 	},
 
@@ -948,8 +1166,53 @@
 		]
 	},
 
-	"Set Palette Fade":{
-		"prefix": "Set Palette Fade",
+	"v2 Load Player Animation":{
+		"prefix": "(v2) Load Player Animation",
+		"body": " LoadPlayerAnimation(\"${3:string filePath}\", ${4:int playerID})\n",
+		"description": [
+			"Loads player animation form `filePath` if the player",
+			"is playerID is the same as on the playerList"
+		]
+	},
+
+	"v2 Set Water Color":{
+		"prefix": "(v2) Set Water Color",
+		"body": "SetWaterColor(${3:int Red}, ${4:int Green}, ${5:int Blue}, ${6:int alpha})\n",
+		"description": [
+			"Sets the water color for the level"
+		]
+	},
+
+	"v2 Set Blend Table":{
+		"prefix": "(v2) Set Blend Table",
+		"body": "SetBlendTable(${3:int alpha}, ${4:int Red}, ${5:int Green}, ${6:int Blue})\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+
+	"v2 Set Tint Table":{
+		"prefix": "(v2) Set Tint Table",
+		"body": "SetTintTable(${3:int Alpha}, ${4:int Unk}, ${5:int Type}, ${6:int a4}, ${7:int a5}, ${8:int tableID})\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+	
+	"v2 Set Fade":{
+		"prefix": "(v2) Set Fade",
+		"body": "SetFade(${3:int Red}, ${4:int Green}, ${5:int Blue}, ${6:int blendAmount}, ${7:int startIndex}, ${8:int endIndex})\n",
+		"description": [
+			"Blends the currently active palette with",
+			"\rRed, Green and Blue by blendAmount,",
+			"\rand stores it in destPalBankID,",
+			"\rstarting at palIndex and",
+			"\rcontinuing through to endIndex"
+		]
+	},
+
+	"v3 Set Palette Fade":{
+		"prefix": "(v3) Set Palette Fade",
 		"body": "SetPaletteFade(${3:int destPalBankID}, ${4:int Red}, ${5:int Green}, ${6:int Blue}, ${7:int blendAmount}, ${8:int startIndex}, ${9:int endIndex})\n",
 		"description": [
 			"Blends the currently active palette with",
@@ -957,6 +1220,19 @@
 			"\rand stores it in destPalBankID,",
 			"\rstarting at palIndex and",
 			"\rcontinuing through to endIndex"
+		]
+	},
+
+	"v4 Set Palette Fade":{
+		"prefix": "(v4) Set Palette Fade",
+		"body": "SetPaletteFade(${3:int dstBank}, ${4:int srcBankA}, ${5:int srcBankB}, ${6:int blendAmount}, ${7:int startIndex}, ${8:int endIndex})\n",
+		"description": [
+			"dstBank -The ID of the palette for store. Indices 0-7 are valid.",
+			"\rsrcBankA -The first palette to blend.",
+			"\rsrcBankB - The second palette to blend.",
+			"\rblendAmount - A value range of 0-255 for blending.",
+			"\rstartIndex - The starting index of the palette bank to blend.",
+			"\rendIndex - The ending index of the palette bank to blend."
 		]
 	},
 
@@ -1220,6 +1496,18 @@
 		"description": "Check if there was a touch input between\n\rthe inputted coordinates"
 	},
 
+	"Check Camera Proximity":{
+		"prefix": "(v4) Check Camera Proximity",
+		"body": "CheckCameraProximity(${3:int ixpos}, ${4:int iypos}, ${5:int xrange}, ${6:int yrange})\n",
+		"description": "Checks if the given position is\n\rwithin range of the camera(s)."
+	},
+
+	"Flip Sign":{
+		"prefix": "FlipSign-MathFunc",
+		"body": "FlipSign(${3:var variable})\n",
+		"description": "Flips the sign of the given variable; positive values will become negative values, and vice versa."
+	},
+
 	"Sin":{
 		"prefix": "Sin-MathFunc",
 		"body": "Sin(${4:int store}, ${5:int angle})\n",
@@ -1243,7 +1531,19 @@
 		"body": "Cos256(${4:int store}, ${5:int angle})\n",
 		"description": "Gets the value from cos256\n\rlookup table based on angle and sets it in store"
 	},
-
+	
+	"SinChange":{
+		"prefix": "v3 SinChange-MathFunc",
+		"body": "SinChange(${4:int store}, ${5:int angle}, ${6:int rshift}, ${7:int inc}, ${8:int dec})\n",
+		"description": "Sin, but you can right shift, increase and decrease the stored result"
+	},
+	
+	"CosChange":{
+		"prefix": "v3 CosChange-MathFunc",
+		"body": "CosChange(${4:int store}, ${5:int angle}, ${6:int rshift}, ${7:int inc}, ${8:int dec})\n",
+		"description": "Cos, but you can right shift, increase and decrease the stored result"
+	},
+	
 	"Arctangent":{
 		"prefix": "ATan2-MathFunc",
 		"body": "ATan2(${3:int store}, ${4:int x}, ${5:int y})\n",
@@ -1447,6 +1747,12 @@
 		"description": "Adds a text entry with the game's version\n\ras the text, highlighted if highlight is set"
 	},
 
+	"Call function":{
+		"prefix": "Call Function",
+		"body": "CallFunction(${3:int function})\n",
+		"description": "Calls the given object function"
+	},
+
 	"Send engine callback":{
 		"prefix": "(v3) Engine Callback",
 		"body": "EngineCallback(${3:int callbackFuncID})\n",
@@ -1513,6 +1819,114 @@
 		"description": [
 			"prints a message to log, the message can be a string or a regular value",
 			"depending of isInt"
+		]
+	},
+
+	"Add Editor Variable":{
+		"prefix": "(Editor) Add Editor Variable",
+		"body": "AddEditorVariable(\"${3:string text}\")\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+
+	"Set Active Variable":{
+		"prefix": "(Editor) Set Active Variable",
+		"body": "SetActiveVariable(\"${3:string text}\")\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+
+	"Add Enum Variable":{
+		"prefix": "(Editor) Add Enum Variable",
+		"body": "AddEnumVariable(\"${3:string text}\", ${4:int Value})\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+
+	"Set Variable Alias":{
+		"prefix": "(Editor) Set Variable Alias",
+		"body": "SetVariableAlias(${3|ALIAS_VAR_PROPVAL,ALIAS_VAR_VAL0,ALIAS_VAR_VAL1,ALIAS_VAR_VAL2,ALIAS_VAR_VAL3|}, \"${4:string text}\")\n",
+		"description": [
+			"TODO: add a description"
+		]
+	},
+
+	"Draw Line":{
+		"prefix": "(Editor) Draw Line",
+		"body": "DrawLine(${3:int XPos}, ${4:int YPos}, ${5:int endXPos}, ${6:int endYPos}, ${7:int Red}, ${8:int Green}, ${9:int Blue})\n",
+		"description": [
+			"Draws a line from Objects Pos to endPos",
+			"\rwith a color of Red, Green, Blue"
+		]
+	},
+
+	"Draw Arrow":{
+		"prefix": "(Editor) Draw Arrow",
+		"body": "DrawArrow(${3:int XPos}, ${4:int YPos}, ${5:int endXPos}, ${6:int endYPos}, ${7:int Red}, ${8:int Green}, ${9:int Blue})\n",
+		"description": [
+			"Draws a Arrow from Objects Pos to endPos",
+			"\rwith a color of Red, Green, Blue"
+		]
+	},
+
+	"Draw Rect World":{
+		"prefix": "(Editor) Draw Rect World",
+		"body": "DrawRectWorld(${3:int iXPos}, ${4:int iYPos}, ${5:int width}, ${6:int height}, ${7:int Red}, ${8:int Green}, ${9:int Blue}, ${10:int Alpha})\n",
+		"description": [
+			"Draws a rectangle with a size of width,height\nat ixPos and iYPos,",
+			"\rwith a color of Red, Green, Blue along Alpha"
+		]
+	},
+
+	"Draw Rect Outline":{
+		"prefix": "(Editor) Draw Rect Outline",
+		"body": "DrawRectOutline(${3:int iXPos}, ${4:int iYPos}, ${5:int width}, ${6:int height}, ${7:int Red}, ${8:int Green}, ${9:int Blue}, ${10:int Alpha})\n",
+		"description": [
+			"Draws a Outline rectangle with a size of width,height\nat ixPos and iYPos,",
+			"\rwith a color of Red, Green, Blue along Alpha"
+		]
+	},
+
+	"Get Object Type":{
+		"prefix": "(Editor) Get Object Type",
+		"body": "GetObjectType(${3:int store}, \"${4:string text}\")\n",
+		"description": [
+			"TODO: add a description"
+		]
+	}
+
+	"Variable Name":{
+		"prefix": "(Decomp Only) Variable Name",
+		"body": "varName[${3:Var Name}]\n",
+		"description": [
+			"Use this to get the ID of a Player based on it’s name."
+		]
+	}
+
+	"Player Name":{
+		"prefix": "(Decomp Only) Player Name",
+		"body": "PlayerName[${3:player Name}]\n",
+		"description": [
+			"Use this to get the ID of a Player based on it’s name."
+		]
+	}
+
+	"Stage Name":{
+		"prefix": "(Decomp Only) Stage Name",
+		"body": "StageName[${3|P,R,S,B|} - ${4:stage Name}]\n",
+		"description": [
+			"Use this to get the ID of a stage based on its category\n and name on the GameConfig."
+		]
+	}
+
+	"Achievement Name":{
+		"prefix": "(Decomp Only) Achievement Name",
+		"body": "AchievementName[${3:achievement Name}]\n",
+		"description": [
+			"Use this to get the ID of an Achievement based on its name."
 		]
 	}
 }
